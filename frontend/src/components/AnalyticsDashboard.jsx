@@ -99,8 +99,8 @@ export default function AnalyticsDashboard() {
       {/* ── Full Width Line Chart ── */}
       <div className="glass-card" style={{ marginBottom: '2rem', padding: '1.5rem' }}>
         <h3 className="section-title" style={{ marginBottom: '1.5rem' }}>📈 Intake Volume (Last 7 Days)</h3>
-        <div style={{ width: '100%', height: 300 }}>
-          <ResponsiveContainer>
+        <div style={{ width: '100%', height: 300, minWidth: 0 }}>
+          <ResponsiveContainer width="100%" height={300} minWidth={0}>
             <LineChart data={volumeData} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
               <XAxis dataKey="date" stroke="var(--text-muted)" tick={{ fill: 'var(--text-muted)' }} />
@@ -120,8 +120,8 @@ export default function AnalyticsDashboard() {
         {/* ── Donut Chart for Risk ── */}
         <div className="glass-card" style={{ padding: '1.5rem' }}>
           <h3 className="section-title" style={{ marginBottom: '1rem' }}>⚠️ Triage Risk Distribution</h3>
-          <div style={{ width: '100%', height: 300 }}>
-            <ResponsiveContainer>
+          <div style={{ width: '100%', height: 300, minWidth: 0 }}>
+            <ResponsiveContainer width="100%" height={300} minWidth={0}>
               <PieChart>
                 <Pie
                   data={riskData}
@@ -151,8 +151,8 @@ export default function AnalyticsDashboard() {
         {/* ── Bar Chart for Symptoms ── */}
         <div className="glass-card" style={{ padding: '1.5rem' }}>
           <h3 className="section-title" style={{ marginBottom: '1rem' }}>🤒 Top Patient Symptoms</h3>
-          <div style={{ width: '100%', height: 300 }}>
-            <ResponsiveContainer>
+          <div style={{ width: '100%', height: 300, minWidth: 0 }}>
+            <ResponsiveContainer width="100%" height={300} minWidth={0}>
               <BarChart data={symptomData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="rgba(255,255,255,0.1)" />
                 <XAxis type="number" stroke="var(--text-muted)" allowDecimals={false} />

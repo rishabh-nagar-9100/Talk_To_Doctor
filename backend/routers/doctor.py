@@ -94,3 +94,32 @@ async def get_risk_keywords():
             "Presence of any critical keyword automatically triggers a High risk level."
         ),
     }
+
+
+@router.get(
+    "/doctor/list",
+    summary="List available doctors from shared MediSync EHR database",
+)
+async def list_ehr_doctors():
+    """Returns real doctors from the shared MediSync EHR Supabase database."""
+    try:
+        db = get_db()
+        # Query doctors and join with users via Supabase table query or raw RPC
+        res = db.table("doctors").select("*, users(name, email, phone)").execute()
+        doctors = []
+        for d in (res.data or []):
+            user = d.get("users") or {}
+            doctors.append({
+                "id": d.get("id"),
+                "name": user.get("name", "Dr. Specialist"),
+                "specialization": d.get("specialization", "General Medicine"),
+                "department": d.get("department", "General"),
+                "status": d.get("status", "Available"),
+                "rating": d.get("rating", 4.8),
+                "consultation_fee": d.get("consultation_fee", 150)
+            })
+        return {"doctors": doctors}
+    except Exception as e:
+        logger.error(f"Failed to fetch EHR doctors: {e}")
+        return {"doctors": []}
+

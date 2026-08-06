@@ -268,7 +268,7 @@ class QueueItem(BaseModel):
     token_number: str = Field(..., description="Generated token (e.g., G-01, U-02)")
     status: QueueStatus = Field(default=QueueStatus.WAITING)
     urgency_level: str = Field(default="general", description="general or urgent")
-    joined_at: str = Field(
+    joined_at: Optional[str] = Field(
         default_factory=lambda: datetime.now(timezone.utc).isoformat(),
         description="When the patient joined the queue"
     )

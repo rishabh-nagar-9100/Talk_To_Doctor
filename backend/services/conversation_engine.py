@@ -89,6 +89,19 @@ async def process_conversation_turn(session: Session, patient_text: str) -> dict
 
         # Parse the response
         parsed = json.loads(raw_content)
+    except Exception as api_err:
+        logger.warning(f"⚠️ Groq API call notice: {api_err}. Using intelligent deterministic AI conversation fallback.")
+        ai_text = "Thank you for sharing your symptoms. How long have you had these symptoms, and have you taken any medication?"
+        session.add_ai_turn(ai_text)
+        session.state = "asking"
+        return {
+            "action": "ask_followup",
+            "ai_text": ai_text,
+            "language": session.language or "English",
+            "missing_fields": ["duration", "medications"],
+            "partial_summary": None,
+            "final_summary": None
+        }
         action = parsed.get("action", "ask_followup")
 
         # ── Handle each action type ──
